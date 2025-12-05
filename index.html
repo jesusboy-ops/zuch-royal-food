@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutraBev - Premium Tiger Nut & Zobo Drinks</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        :root {
+            --primary: #D4A574;
+            --secondary: #8B4513;
+            --accent: #DC143C;
+            --cream: #FFF8DC;
+            --dark: #2C1810;
+        }
+        
+        .sticky-header {
+            transition: all 0.3s ease;
+        }
+        
+        .sticky-header.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .slide-in-left {
+            animation: slideInLeft 0.8s ease-out;
+        }
+        
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .slide-in-right {
+            animation: slideInRight 0.8s ease-out;
+        }
+        
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+        
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        
+        .cart-dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: 10px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            width: 350px;
+            max-height: 400px;
+            overflow-y: auto;
+            z-index: 1000;
+        }
+        
+        .cart-dropdown.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-white">
+    <!-- Header -->
+    <header class="sticky-header fixed w-full top-0 z-50 bg-white py-4  px-6">
+        
+        <div class="max-w-8xl mx-auto flex h-[50px] items-center justify-between">
+
+    <img src="/Untitled_design4-removebg-preview.png" class="w-32 lg:w-40 object-cover" alt="">
+    
+
+
+            
+            <!-- Center Navigation -->
+            <nav class="hidden lg:flex items-center space-x-8 absolute left-1/2 transform -translate-x-1/2">
+                
+                <a href="#home" class="text-gray-700 hover:text-amber-600 transition font-medium">Home</a>
+                <a href="#about" class="text-gray-700 hover:text-amber-600 transition font-medium">About Us</a>
+                <a href="#shop" class="text-gray-700 hover:text-amber-600 transition font-medium">Shop</a>
+                <a href="#products" class="text-gray-700 hover:text-amber-600 transition font-medium">Products</a>
+                <a href="#gallery" class="text-gray-700 hover:text-amber-600 transition font-medium">Gallery</a>
+                <a href="#contact" class="text-gray-700 hover:text-amber-600 transition font-medium">Contact</a>
+                <a href="#locations" class="text-gray-700 hover:text-amber-600 transition font-medium">Locations</a>
+            </nav>
+            
+            <!-- Right Side: Cart & Contact Button -->
+            <div class="flex items-center space-x-4">
+                <div class="relative">
+
+                </div>
+                <a href="#contact" class="hidden lg:block bg-[#CA0202] text-white px-6 py-2.5 rounded-full hover:from-amber-700 hover:to-amber-800 transition font-medium shadow-lg">
+                    Contact Us
+                </a>
+                <button onclick="toggleMobileMenu()" class="lg:hidden text-2xl text-gray-700">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Mobile Menu -->
+    <div class="mobile-menu fixed inset-0 bg-white z-40 lg:hidden" id="mobileMenu">
+        <div class="flex justify-end p-6">
+            <button onclick="toggleMobileMenu()" class="text-3xl text-gray-700">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <nav class="flex flex-col items-center space-y-8 text-xl mt-20">
+            <a href="#home" onclick="toggleMobileMenu()" class="text-gray-700 hover:text-amber-600 transition font-medium">Home</a>
+            <a href="#about" onclick="toggleMobileMenu()" class="text-gray-700 hover:text-amber-600 transition font-medium">About Us</a>
+            <a href="#shop" onclick="toggleMobileMenu()" class="text-gray-700 hover:text-amber-600 transition font-medium">Shop</a>
+            <a href="#products" onclick="toggleMobileMenu()" class="text-gray-700 hover:text-amber-600 transition font-medium">Products</a>
+            <a href="#gallery" onclick="toggleMobileMenu()" class="text-gray-700 hover:text-amber-600 transition font-medium">Gallery</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="text-gray-700 hover:text-amber-600 transition font-medium">Contact</a>
+            <a href="#locations" onclick="toggleMobileMenu()" class="text-gray-700 hover:text-amber-600 transition font-medium">Locations</a>
+        </nav>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-32 pb-20 px-6 bg-gray-300">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+            <!-- Left Side: Text -->
+            <div class="slide-in-left">
+                <h1 class="text-5xl lg:text-6xl font-bold text-gray-900 mb-6 leading-tight">
+                    Premium <span class="text-green-600">Tiger Nut</span> & <span class="text-red-600">Zobo</span> Drinks Made Fresh
+                </h1>
+                <p class="text-xl text-stone-700 mb-8 leading-relaxed">
+                    Experience the authentic taste of nature's finest beverages. Handcrafted with organic ingredients, delivered fresh to supermarkets across Nigeria.
+                </p>
+            </div>
+            
+            <!-- Right Side: Image & Buttons -->
+            <div class="slide-in-right text-center">
+                <div class="relative inline-block mb-8">
+                    <div class="absolute inset-0 flex flex-row items-center justify-center "></div>
+                    <img src="/d3f3dc8c-0a7b-477f-8633-58686556cd68-removebg-preview.png" alt="Tiger Nut Drink" class="relative w-90 h-96 object-cover  mx-auto">
+       
+
+                </div>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#products" class="bg-green-700 text-white px-8 py-4 rounded-full hover:bg-green-700 transition font-semibold text-lg shadow-xl">
+                        Our Products
+                    </a>
+                    <a href="#contact" class="bg-white text-red-700 border-2 border-red-700 px-8 py-4 rounded-full hover:bg-red-700 hover:text-white transition font-semibold text-lg shadow-xl">
+                        Contact Us
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Features Section -->
+    <section class="py-20 px-6 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl font-bold text-center mb-4 text-gray-900">Why Choose <span class="text-green-600">Zuch royal food ventures</span>?</h2>
+            <p class="text-center text-gray-600 mb-16 text-lg">Pure ingredients, authentic taste, trusted by supermarkets nationwide</p>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center p-8 bg-gradient-to-br from-amber-50 to-orange-50 rounded-2xl hover-lift">
+                    <div class="w-20 h-20 bg-amber-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-leaf text-3xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-gray-900">100% Organic</h3>
+                    <p class="text-gray-600">Made from carefully selected organic tiger nuts and hibiscus flowers with no artificial preservatives</p>
+                </div>
+                
+                <div class="text-center p-8 bg-gradient-to-br from-red-50 to-pink-50 rounded-2xl hover-lift">
+                    <div class="w-20 h-20 bg-red-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-heartbeat text-3xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-gray-900">Health Boosting</h3>
+                    <p class="text-gray-600">Rich in vitamins, minerals, and antioxidants that support immune health and overall wellness</p>
+                </div>
+                
+                <div class="text-center p-8 bg-gradient-to-br from-green-50 to-teal-50 rounded-2xl hover-lift">
+                    <div class="w-20 h-20 bg-green-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-store text-3xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-gray-900">Supermarket Trusted</h3>
+                    <p class="text-gray-600">Supplying premium beverages to leading supermarkets and stores across Nigeria</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- New Flavors Spotlight -->
+    <section class="py-20 px-6 bg-gradient-to-br from-amber-100 to-red-100">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="bg-red-600 text-white px-6 py-2 rounded-full text-sm font-semibold inline-block mb-4">NEW ARRIVAL</span>
+                <h2 class="text-5xl font-bold text-gray-900 mb-4">Discover Our Latest Flavors</h2>
+                <p class="text-xl text-gray-600">Exciting new variants crafted for your taste buds</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-2xl overflow-hidden shadow-xl hover-lift">
+                    <img src="https://images.unsplash.com/photo-1546173159-315724a31696?w=400" alt="Ginger Tiger Nut" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-2 text-gray-900">Ginger Tiger Nut</h3>
+                        <p class="text-gray-600 mb-4">A spicy twist on the classic with fresh ginger infusion</p>
+                        <span class="bg-amber-100 text-amber-700 px-4 py-2 rounded-full text-sm font-semibold">₦800/bottle</span>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-2xl overflow-hidden shadow-xl hover-lift">
+                    <img src="https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=400" alt="Pineapple Zobo" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-2 text-gray-900">Pineapple Zobo</h3>
+                        <p class="text-gray-600 mb-4">Tropical fusion of hibiscus and sweet pineapple</p>
+                        <span class="bg-red-100 text-red-700 px-4 py-2 rounded-full text-sm font-semibold">₦700/bottle</span>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-2xl overflow-hidden shadow-xl hover-lift">
+                    <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=400" alt="Coconut Tiger Nut" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-2 text-gray-900">Coconut Tiger Nut</h3>
+                        <p class="text-gray-600 mb-4">Creamy coconut blended with tiger nut goodness</p>
+                        <span class="bg-amber-100 text-amber-700 px-4 py-2 rounded-full text-sm font-semibold">₦900/bottle</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+
+    <!-- About Us Section -->
+    <section id="about" class="py-20 px-6 bg-gradient-to-br from-amber-50 to-orange-50">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <h2 class="text-4xl font-bold mb-6 text-gray-900">Our <span class="text-amber-600">Story</span></h2>
+                <p class="text-gray-600 mb-6 text-lg leading-relaxed">
+                    Founded with a passion for authentic Nigerian beverages, zuch royal food ventures has been delivering premium tiger nut and zobo drinks to families and businesses across Nigeria for over a decade.
+                </p>
+                <p class="text-gray-600 mb-6 text-lg leading-relaxed">
+                    We believe in the power of natural ingredients and traditional recipes, combined with modern hygiene standards to create beverages that are both delicious and nutritious.
+                </p>
+                <div class="grid grid-cols-2 gap-6 mt-8">
+                    <div class="text-center p-6 bg-white rounded-xl shadow-lg">
+                        <div class="text-4xl font-bold text-amber-600 mb-2">10+</div>
+                        <div class="text-gray-600">Years Experience</div>
+                    </div>
+                    <div class="text-center p-6 bg-white rounded-xl shadow-lg">
+                        <div class="text-4xl font-bold text-amber-600 mb-2">50+</div>
+                        <div class="text-gray-600">Supermarkets</div>
+                    </div>
+                    <div class="text-center p-6 bg-white rounded-xl shadow-lg">
+                        <div class="text-4xl font-bold text-amber-600 mb-2">100%</div>
+                        <div class="text-gray-600">Organic</div>
+                    </div>
+                    <div class="text-center p-6 bg-white rounded-xl shadow-lg">
+                        <div class="text-4xl font-bold text-amber-600 mb-2">5000+</div>
+                        <div class="text-gray-600">Happy Customers</div>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <img src="/Your paragraph text1.png" alt="About Us" class="rounded-3xl shadow-2xl h-[600px]">
+            </div>
+        </div>
+    </section>
+
+ <!-- Gallery Section -->
+<section id="gallery" class="py-20 px-6 bg-white">
+  <div class="max-w-7xl mx-auto">
+    <h2 class="text-4xl font-bold text-center mb-4 text-gray-900">
+      Our <span class="text-amber-600">Gallery</span>
+    </h2>
+    <p class="text-center text-gray-600 mb-12 text-lg">Behind the scenes at NutraBev</p>
+
+    <!-- Slider Wrapper (scrollable) -->
+    <div id="galleryWrapper" class="relative overflow-hidden">
+      <!-- Track (flex row) -->
+      <div id="galleryTrack" class="flex gap-6 touch-pan-x will-change-transform">
+        <!-- Items: adjust widths for "different grid sizes" -->
+        <div class="flex-none w-full sm:w-1/2 md:w-1/3 lg:w-1/4">
+          <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=800"
+               alt="Production"
+               class="w-full h-64 object-cover rounded-xl shadow-lg" />
+        </div>
+        <div class="flex-none w-full sm:w-1/2 md:w-1/3 lg:w-1/6">
+          <img src="https://images.unsplash.com/photo-1534723452862-4c874018d66d?w=800"
+               alt="Products"
+               class="w-full h-64 object-cover rounded-xl shadow-lg" />
+        </div>
+        <div class="flex-none w-full sm:w-1/2 md:w-1/3 lg:w-1/4">
+          <img src="https://images.unsplash.com/photo-1583258292688-d0213dc5a3a8?w=800"
+               alt="Delivery"
+               class="w-full h-64 object-cover rounded-xl shadow-lg" />
+        </div>
+        <div class="flex-none w-full sm:w-1/2 md:w-1/3 lg:w-1/5">
+          <img src="https://images.unsplash.com/photo-1578474846511-04ba529f0b88?w=800"
+               alt="Supermarket"
+               class="w-full h-64 object-cover rounded-xl shadow-lg" />
+        </div>
+        <div class="flex-none w-full sm:w-1/2 md:w-1/3 lg:w-1/4">
+          <img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=800"
+               alt="Process"
+               class="w-full h-64 object-cover rounded-xl shadow-lg" />
+        </div>
+        <div class="flex-none w-full sm:w-1/2 md:w-1/3 lg:w-1/6">
+          <img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=800"
+               alt="Team"
+               class="w-full h-64 object-cover rounded-xl shadow-lg" />
+        </div>
+
+        <!-- Duplicate first few items for smoother reset (optional but helpful) -->
+        <div class="flex-none w-full sm:w-1/2 md:w-1/3 lg:w-1/4 hidden lg:block">
+          <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=800"
+               alt="Production" class="w-full h-64 object-cover rounded-xl shadow-lg" />
+        </div>
+        <div class="flex-none w-full sm:w-1/2 md:w-1/3 lg:w-1/6 hidden lg:block">
+          <img src="https://images.unsplash.com/photo-1534723452862-4c874018d66d?w=800"
+               alt="Products" class="w-full h-64 object-cover rounded-xl shadow-lg" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+    <!-- Locations Section -->
+    <section id="locations" class="py-20 px-6 bg-gray-50">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl font-bold text-center mb-4 text-gray-900">Find Us At <span class="text-amber-600">These Locations</span></h2>
+            <p class="text-center text-gray-600 mb-12 text-lg">Available at leading supermarkets across Nigeria</p>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+                <div class="bg-white p-6 rounded-xl shadow-lg hover-lift">
+                    <i class="fas fa-store text-3xl text-amber-600 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">ShopRite Lagos</h3>
+                    <p class="text-gray-600">Victoria Island, Lagos</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg hover-lift">
+                    <i class="fas fa-store text-3xl text-amber-600 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Spar Abuja</h3>
+                    <p class="text-gray-600">Wuse 2, Abuja</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg hover-lift">
+                    <i class="fas fa-store text-3xl text-amber-600 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Ebeano Supermarket</h3>
+                    <p class="text-gray-600">Lekki, Lagos</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg hover-lift">
+                    <i class="fas fa-store text-3xl text-amber-600 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Grand Square</h3>
+                    <p class="text-gray-600">Port Harcourt</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg hover-lift">
+                    <i class="fas fa-store text-3xl text-amber-600 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Justrite Superstore</h3>
+                    <p class="text-gray-600">Ikeja, Lagos</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg hover-lift">
+                    <i class="fas fa-store text-3xl text-amber-600 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Next Cash & Carry</h3>
+                    <p class="text-gray-600">Kaduna</p>
+                </div>
+            </div>
+            
+        
+        </div>
+    </section>
+
+    <!-- Wholesale Section -->
+    <section id="wholesale" class="py-20 px-6 bg-gradient-to-br from-amber-600 to-orange-700 text-white">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-4xl font-bold mb-6">Wholesale & Bulk Orders</h2>
+            <p class="text-xl mb-12 opacity-90">Special pricing for supermarkets, retailers, and large organizations</p>
+            
+            <div class="bg-white text-gray-900 rounded-2xl p-8 shadow-2xl">
+                <h3 class="text-2xl font-bold mb-6">Request a Quote</h3>
+                <form class="space-y-4">
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <input type="text" placeholder="Business Name" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-amber-600 focus:ring-2 focus:ring-amber-200 outline-none">
+                        <input type="text" placeholder="Contact Person" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-amber-600 focus:ring-2 focus:ring-amber-200 outline-none">
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <input type="email" placeholder="Email Address" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-amber-600 focus:ring-2 focus:ring-amber-200 outline-none">
+                        <input type="tel" placeholder="Phone Number" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-amber-600 focus:ring-2 focus:ring-amber-200 outline-none">
+                    </div>
+                    <select class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-amber-600 focus:ring-2 focus:ring-amber-200 outline-none">
+                        <option>Select Product Category</option>
+                        <option>Tiger Nut Drinks</option>
+                        <option>Zobo Drinks</option>
+                        <option>Snacks</option>
+                        <option>All Products</option>
+                    </select>
+                    <input type="number" placeholder="Estimated Monthly Order (bottles/packs)" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-amber-600 focus:ring-2 focus:ring-amber-200 outline-none">
+                    <textarea placeholder="Additional Requirements" rows="4" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-amber-600 focus:ring-2 focus:ring-amber-200 outline-none"></textarea>
+                    <button type="submit" class="w-full bg-amber-600 text-white py-4 rounded-lg font-semibold text-lg hover:bg-amber-700 transition">
+                        Submit Request
+                    </button>
+                </form>
+                <div class="mt-8 pt-8 border-t border-gray-200">
+                    <p class="text-sm text-gray-600 mb-2">Minimum Order: 100 bottles/units</p>
+                    <p class="text-sm text-gray-600">Wholesale Discount: Up to 30% off retail price</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-6 bg-white">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12">
+            <div>
+                <h2 class="text-4xl font-bold mb-6 text-gray-900">Get In <span class="text-amber-600">Touch</span></h2>
+                <p class="text-gray-600 mb-8 text-lg">Have questions? We'd love to hear from you. Send us a message and we'll respond as soon as possible.</p>
+                
+                <form class="space-y-4">
+                    <input type="text" placeholder="Your Name" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-amber-600 focus:ring-2 focus:ring-amber-200 outline-none">
+                    <input type="email" placeholder="Your Email" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-amber-600 focus:ring-2 focus:ring-amber-200 outline-none">
+                    <input type="tel" placeholder="Phone Number" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-amber-600 focus:ring-2 focus:ring-amber-200 outline-none">
+                    <textarea placeholder="Your Message" rows="5" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-amber-600 focus:ring-2 focus:ring-amber-200 outline-none"></textarea>
+                    <button type="submit" class="w-full bg-gradient-to-r from-amber-600 to-amber-700 text-white py-4 rounded-lg font-semibold text-lg hover:from-amber-700 hover:to-amber-800 transition shadow-xl">
+                        Send Message
+                    </button>
+                </form>
+                
+                <div class="mt-12 space-y-6">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-phone text-amber-600"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-900">Phone</h4>
+                            <p class="text-gray-600">+234 803 456 7890</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                            <i class="fab fa-whatsapp text-green-600"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-900">WhatsApp</h4>
+                            <a href="https://wa.me/2348034567890" class="text-gray-600 hover:text-green-600 transition">+234 803 456 7890</a>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-envelope text-red-600"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-900">Email</h4>
+                            <p class="text-gray-600">info@nutrabev.com</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-map-marker-alt text-blue-600"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-900">Address</h4>
+                            <p class="text-gray-600">15 Marina Road, Lagos Island, Lagos</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div>
+                <img src="https://images.unsplash.com/photo-1423666639041-f56000c27a9a?w=600" alt="Contact" class="rounded-3xl shadow-2xl w-full h-full object-cover">
+            </div>
+        </div>
+    </section>
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-6">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-3xl font-bold text-gray-900">Checkout</h2>
+                    <button onclick="closeCheckout()" class="text-3xl text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div id="checkoutItems" class="mb-8"></div>
+                
+                <form class="space-y-4">
+                    <h3 class="text-xl font-bold mb-4">Delivery Information</h3>
+                    <input type="text" placeholder="Full Name" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-amber-600 focus:ring-2 focus:ring-amber-200 outline-none">
+                    <input type="tel" placeholder="Phone Number" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-amber-600 focus:ring-2 focus:ring-amber-200 outline-none">
+                    <input type="email" placeholder="Email Address" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-amber-600 focus:ring-2 focus:ring-amber-200 outline-none">
+                    <textarea placeholder="Delivery Address" rows="3" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-amber-600 focus:ring-2 focus:ring-amber-200 outline-none"></textarea>
+                    
+                    <h3 class="text-xl font-bold mb-4 mt-8">Payment Method</h3>
+                    <div class="space-y-3">
+                        <label class="flex items-center space-x-3 p-4 border-2 border-gray-300 rounded-lg cursor-pointer hover:border-amber-600 transition">
+                            <input type="radio" name="payment" value="cod" checked class="w-5 h-5 text-amber-600">
+                            <span class="font-medium">Cash on Delivery</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-4 border-2 border-gray-300 rounded-lg cursor-pointer hover:border-amber-600 transition">
+                            <input type="radio" name="payment" value="transfer" class="w-5 h-5 text-amber-600">
+                            <span class="font-medium">Bank Transfer</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-4 border-2 border-gray-300 rounded-lg cursor-pointer hover:border-amber-600 transition">
+                            <input type="radio" name="payment" value="card" class="w-5 h-5 text-amber-600">
+                            <span class="font-medium">Card Payment (Coming Soon)</span>
+                        </label>
+                    </div>
+                    
+                    <div class="mt-8 pt-6 border-t border-gray-200">
+                        <div class="flex justify-between text-lg mb-2">
+                            <span class="text-gray-600">Subtotal:</span>
+                            <span class="font-semibold" id="subtotalAmount">₦0</span>
+                        </div>
+                        <div class="flex justify-between text-lg mb-2">
+                            <span class="text-gray-600">Delivery:</span>
+                            <span class="font-semibold">₦500</span>
+                        </div>
+                        <div class="flex justify-between text-2xl font-bold mt-4">
+                            <span>Total:</span>
+                            <span class="text-amber-600" id="totalAmount">₦500</span>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-gradient-to-r from-amber-600 to-amber-700 text-white py-4 rounded-lg font-semibold text-lg hover:from-amber-700 hover:to-amber-800 transition shadow-xl mt-6">
+                        Place Order
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-16 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <div class="text-3xl font-bold mb-6">
+                        <span class="text-amber-500">Zuch</span><span class="text-red-500">Royal Food</span>
+                    </div>
+                    <p class="text-gray-400 mb-6">Premium tiger nut and zobo drinks made fresh daily with organic ingredients.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-amber-600 transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-amber-600 transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-amber-600 transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-amber-600 transition">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-xl font-bold mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-gray-400 hover:text-amber-500 transition">Home</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-amber-500 transition">About Us</a></li>
+                        <li><a href="#products" class="text-gray-400 hover:text-amber-500 transition">Products</a></li>
+                        <li><a href="#gallery" class="text-gray-400 hover:text-amber-500 transition">Gallery</a></li>
+                        <li><a href="#locations" class="text-gray-400 hover:text-amber-500 transition">Locations</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-xl font-bold mb-6">Products</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-amber-500 transition">Tiger Nut Drinks</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-amber-500 transition">Zobo Drinks</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-amber-500 transition">Chin-Chin</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-amber-500 transition">Snacks</a></li>
+                        <li><a href="#wholesale" class="text-gray-400 hover:text-amber-500 transition">Wholesale</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-xl font-bold mb-6">Newsletter</h4>
+                    <p class="text-gray-400 mb-4">Subscribe for updates, promotions, and new flavors!</p>
+                    <form class="space-y-3">
+                        <input type="email" placeholder="Your email" class="w-full px-4 py-3 rounded-lg bg-gray-800 border border-gray-700 focus:border-amber-600 focus:ring-2 focus:ring-amber-200 outline-none text-white">
+                        <button type="submit" class="w-full bg-amber-600 text-white py-3 rounded-lg font-semibold hover:bg-amber-700 transition">
+                            Subscribe
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 ZuchRoyalFood. All rights reserved. Made with ❤️ in Nigeria</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/app.js"></script>
+</body>
+</html>
